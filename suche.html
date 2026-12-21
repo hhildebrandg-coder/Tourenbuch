@@ -98,8 +98,8 @@
       const aktuellesJahr = new Date().getFullYear();
       if (jahreSet.has(aktuellesJahr)) jahrSelect.value = aktuellesJahr;
       filterTouren();
-    } catch (err) {
-      document.getElementById("results").innerHTML = '<div class="status-msg">Fehler beim Laden der Daten. Bitte prüfe die Script-URL.</div>';
+        } catch (err) {
+      document.getElementById("results").innerHTML = '<div class="status-msg">Fehler: ' + err.message + '</div>';
     }
   });
 
