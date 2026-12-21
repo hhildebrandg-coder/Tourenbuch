@@ -82,10 +82,12 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7GOJnl_pccPiVk-byUtSwHieSJs5euBxZHrXKiuu5XVgMVTZLegzB1BypmmvDkwQdNg/exec";
   let alleTouren = [];
 
-  window.addEventListener("DOMContentLoaded", async () => {
+    window.addEventListener("DOMContentLoaded", async () => {
     try {
-      const response = await fetch(SCRIPT_URL);
+      const response = await fetch(SCRIPT_URL, { redirect: "follow" });
+      if (!response.ok) throw new Error("Status " + response.status);
       alleTouren = await response.json();
+
       const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
       const jahrSelect = document.getElementById("jahr");
       Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
