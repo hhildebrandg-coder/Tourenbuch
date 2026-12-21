@@ -258,15 +258,53 @@ const summeHm = liste.reduce((sum, t) => sum + (t.hm || 0), 0);
 document.getElementById("stat-anzahl").textContent = "Anzahl: " + liste.length;
 document.getElementById("stat-hm").textContent = "Summe Hm: " + summeHm.toLocaleString("de-AT") + " Hm";
 statsDiv.style.display = "flex";
-resultsDiv.innerHTML = liste.map(t => {
-let badges = "";
-if (t.hoehe) badges += '⛰️ ' + t.hoehe.toLocaleString("de-AT") + ' m';
-if (t.hm) badges += '↗️ ' + t.hm.toLocaleString("de-AT") + ' Hm';
-if (t.hmh) badges += '⚡ ' + t.hmh + ' Hm/h';
-if (t.ski) badges += '⛷️ Ski';
-if (t.klettern) badges += '🧗 Klettern';
-return '' + t.wochentag + ' ' + t.datum + '' + (t.anlass ? '🏷️ ' + t.anlass : '') + '' + t.ziel + '' + (t.route ? '🥾 ' + t.route + '' : '') + '' + badges + '' + (t.begleiter ? '👥 Begleiter: ' + t.begleiter + '' : '') + (t.anmerkungen ? '' + t.anmerkungen + '' : '') + '';
-}).join("");
+    resultsDiv.innerHTML = "";
+    liste.forEach(t => {
+      const card = document.createElement("div");
+      card.className = "tour-card";
+
+      const top = document.createElement("div");
+      top.className = "tour-top";
+      top.innerHTML = "<span><strong>" + t.wochentag + "</strong> " + t.datum + "</span><span>" + (t.anlass ? "🏷️ " + t.anlass : "") + "</span>";
+      card.appendChild(top);
+
+      const title = document.createElement("h3");
+      title.className = "tour-title";
+      title.textContent = t.ziel;
+      card.appendChild(title);
+
+      if (t.route) {
+        const route = document.createElement("div");
+        route.className = "tour-route";
+        route.textContent = "🥾 " + t.route;
+        card.appendChild(route);
+      }
+
+      const badges = document.createElement("div");
+      badges.className = "badges";
+      if (t.hoehe) badges.innerHTML += '<span class="badge">⛰️ ' + t.hoehe.toLocaleString("de-AT") + ' m</span>';
+      if (t.hm) badges.innerHTML += '<span class="badge hm">↗️ ' + t.hm.toLocaleString("de-AT") + ' Hm</span>';
+      if (t.hmh) badges.innerHTML += '<span class="badge speed">⚡ ' + t.hmh + ' Hm/h</span>';
+      if (t.ski) badges.innerHTML += '<span class="badge">⛷️ Ski</span>';
+      if (t.klettern) badges.innerHTML += '<span class="badge">🧗 Klettern</span>';
+      card.appendChild(badges);
+
+      if (t.begleiter) {
+        const people = document.createElement("div");
+        people.className = "tour-people";
+        people.innerHTML = "👥 <strong>Begleiter:</strong> " + t.begleiter;
+        card.appendChild(people);
+      }
+
+      if (t.anmerkungen) {
+        const notes = document.createElement("div");
+        notes.className = "tour-notes";
+        notes.textContent = t.anmerkungen;
+        card.appendChild(notes);
+      }
+
+      resultsDiv.appendChild(card);
+    });
 }
 document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
   </script>
