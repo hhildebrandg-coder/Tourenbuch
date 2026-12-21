@@ -82,12 +82,9 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7GOJnl_pccPiVk-byUtSwHieSJs5euBxZHrXKiuu5XVgMVTZLegzB1BypmmvDkwQdNg/exec";
   let alleTouren = [];
 
-    window.addEventListener("DOMContentLoaded", async () => {
-    try {
-      const response = await fetch(SCRIPT_URL, { redirect: "follow" });
-      if (!response.ok) throw new Error("Status " + response.status);
-      alleTouren = await response.json();
-
+     window.addEventListener("DOMContentLoaded", () => {
+    window.tourenGeladen = function(daten) {
+      alleTouren = daten;
       const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
       const jahrSelect = document.getElementById("jahr");
       Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
@@ -98,10 +95,16 @@
       const aktuellesJahr = new Date().getFullYear();
       if (jahreSet.has(aktuellesJahr)) jahrSelect.value = aktuellesJahr;
       filterTouren();
-        } catch (err) {
-      document.getElementById("results").innerHTML = '<div class="status-msg">Fehler: ' + err.message + '</div>';
-    }
+    };
+
+    const script = document.createElement("script");
+    script.src = SCRIPT_URL + "?callback=tourenGeladen";
+    script.onerror = () => {
+      document.getElementById("results").innerHTML = '<div class="status-msg">Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.</div>';
+    };
+    document.body.appendChild(script);
   });
+
 
   function toggleFilter(id) {
     const cb = document.getElementById(id);
