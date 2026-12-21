@@ -52,7 +52,15 @@
     <div class="form-group">
           <div class="row-2 form-group">
       <div><label for="jahr">Jahr</label><select id="jahr"><option value="">Alle Jahre</option></select></div>
-      <div><label for="anlass">Anlass</label><input type="text" id="anlass" placeholder="z.B. Rorate..."></div>
+            <div>
+        <label for="anlass">Anlass</label>
+        <input type="text" id="anlass" list="anlass-liste" placeholder="Auswahl oder Text...">
+        <datalist id="anlass-liste">
+          <option value="Vollmond">
+          <option value="Sommer am Berg">
+          <option value="Gruppenskiwoche">
+        </datalist>
+      </div>
     </div>
       <label>Disziplin</label>
       <div class="row-2">
