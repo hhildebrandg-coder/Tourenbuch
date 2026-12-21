@@ -19,10 +19,10 @@
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip { background: #f3f4f6; border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 0.85rem; cursor: pointer; user-select: none; }
-        .chip.active { background: #1b6535; border-color: #1b6535; color: #ffffff !important; font-weight: 600; }
+    .chip.active { background: #1b6535; border-color: #1b6535; color: #ffffff !important; font-weight: 600; }
     .toggle-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; background: #fafafa; font-weight: 600; font-size: 0.95rem; }
-        .toggle-box.active { border-color: var(--primary); background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(27, 101, 53, 0.35); }
-   .btn-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 18px; }
+    .toggle-box.active { border-color: var(--primary); background: var(--primary); color: #ffffff; box-shadow: 0 2px 6px rgba(27, 101, 53, 0.35); }
+    .btn-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 18px; }
     button { padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-reset { background: #e5e7eb; color: var(--text); }
@@ -38,38 +38,42 @@
     .tour-people { font-size: 0.85rem; margin-bottom: 6px; }
     .tour-notes { font-size: 0.85rem; color: var(--muted); background: #f9fafb; padding: 8px 10px; border-radius: 8px; line-height: 1.4; white-space: pre-line; }
     .status-msg { text-align: center; padding: 24px; color: var(--muted); font-size: 0.95rem; }
+    .sync-hint { font-size: 0.75rem; color: var(--muted); text-align: right; margin-bottom: 6px; }
   </style>
 </head>
 <body>
 <div class="container">
-    <div class="header" style="justify-content: space-between;">
+  <div class="header" style="justify-content: space-between;">
     <div style="display:flex; align-items:center; gap:10px;">
-      <span style="font-size:1.6rem;">&#127956;&#65039;</span>
+      <span style="font-size:1.6rem;">🏔️</span>
       <h1>Tourenbuch Suche</h1>
     </div>
-    <a href="index.html" style="background:#1b6535; color:#fff; text-decoration:none; padding:8px 12px; border-radius:10px; font-size:0.85rem; font-weight:600;">&#10133; Eintragen</a>
+    <a href="index.html" style="background:#1b6535; color:#fff; text-decoration:none; padding:8px 12px; border-radius:10px; font-size:0.85rem; font-weight:600;">➕ Eintragen</a>
   </div>
+
+  <div class="card">
     <div class="form-group">
-          <div class="row-2 form-group">
-      <div><label for="jahr">Jahr</label><select id="jahr"><option value="">Alle Jahre</option></select></div>
-                  <div>
-        <label for="anlass-select">Anlass</label>
-        <select id="anlass-select" onchange="onAnlassChange()">
-          <option value="">Alle Anlässe</option>
-          <option value="Vollmond">Vollmond</option>
-          <option value="Sommer am Berg">Sommer am Berg</option>
-          <option value="Gruppenskiwoche">Gruppenskiwoche</option>
-          <option value="FREITEXT">✏️ Freitext eingeben...</option>
-        </select>
-        <input type="text" id="anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
+      <div class="row-2 form-group">
+        <div><label for="jahr">Jahr</label><select id="jahr"><option value="">Alle Jahre</option></select></div>
+        <div>
+          <label for="anlass-select">Anlass</label>
+          <select id="anlass-select" onchange="onAnlassChange()">
+            <option value="">Alle Anlässe</option>
+            <option value="Vollmond">Vollmond</option>
+            <option value="Sommer am Berg">Sommer am Berg</option>
+            <option value="Gruppenskiwoche">Gruppenskiwoche</option>
+            <option value="FREITEXT">✏️ Freitext eingeben...</option>
+          </select>
+          <input type="text" id="anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
+        </div>
       </div>
-    </div>
       <label>Disziplin</label>
       <div class="row-2">
-        <div class="toggle-box" id="toggle-ski" onclick="toggleFilter('ski')"><span>&#9975;&#65039; Ski</span><input type="checkbox" id="ski" style="display:none"></div>
-        <div class="toggle-box" id="toggle-klettern" onclick="toggleFilter('klettern')"><span>&#129495; Klettern</span><input type="checkbox" id="klettern" style="display:none"></div>
+        <div class="toggle-box" id="toggle-ski" onclick="toggleFilter('ski')"><span>⛷️ Ski</span><input type="checkbox" id="ski" style="display:none"></div>
+        <div class="toggle-box" id="toggle-klettern" onclick="toggleFilter('klettern')"><span>🧗 Klettern</span><input type="checkbox" id="klettern" style="display:none"></div>
       </div>
     </div>
+
     <div class="form-group">
       <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
       <input type="text" id="begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
@@ -81,44 +85,95 @@
         <span class="chip" onclick="toggleChip(this, 'Christl')">Christl</span>
       </div>
     </div>
+
     <div class="form-group" style="margin-bottom:0;">
       <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
       <input type="text" id="freitext" placeholder="z.B. Schöckl, Jänner, Schnee...">
     </div>
+
     <div class="btn-row">
       <button class="btn-primary" onclick="filterTouren()">Senden</button>
       <button class="btn-reset" onclick="resetForm()">Reset</button>
     </div>
   </div>
+
+  <div id="sync-status" class="sync-hint" style="display:none;">🔄 Aktualisiere im Hintergrund...</div>
   <div id="stats" class="stats-bar" style="display:none;"><span id="stat-anzahl">Anzahl: 0</span><span id="stat-hm">Summe Hm: 0 Hm</span></div>
   <div id="results"><div class="status-msg">Lade Tourendaten...</div></div>
 </div>
+
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7GOJnl_pccPiVk-byUtSwHieSJs5euBxZHrXKiuu5XVgMVTZLegzB1BypmmvDkwQdNg/exec";
+  const CACHE_KEY = "tourenbuch_cache_v1";
   let alleTouren = [];
 
-     window.addEventListener("DOMContentLoaded", () => {
-    window.tourenGeladen = function(daten) {
-      alleTouren = daten;
-      const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
-      const jahrSelect = document.getElementById("jahr");
-      Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
-        const opt = document.createElement("option");
-        opt.value = j; opt.textContent = j;
-        jahrSelect.appendChild(opt);
-      });
+  function initDropdownUndFilter(daten, ausCache) {
+    alleTouren = daten;
+    const jahrSelect = document.getElementById("jahr");
+    const bisherigeAuswahl = jahrSelect.value;
+
+    // Dropdown sauber neu aufbauen, damit beim Hintergrund-Update nichts doppelt erscheint
+    jahrSelect.innerHTML = '<option value="">Alle Jahre</option>';
+    const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
+    Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
+      const opt = document.createElement("option");
+      opt.value = j;
+      opt.textContent = j;
+      jahrSelect.appendChild(opt);
+    });
+
+    if (bisherigeAuswahl && jahreSet.has(Number(bisherigeAuswahl)) || jahreSet.has(bisherigeAuswahl)) {
+      jahrSelect.value = bisherigeAuswahl;
+    } else if (ausCache) {
       const aktuellesJahr = new Date().getFullYear();
       if (jahreSet.has(aktuellesJahr)) jahrSelect.value = aktuellesJahr;
-      filterTouren();
+    }
+
+    filterTouren();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const syncStatus = document.getElementById("sync-status");
+
+    // 1. SOFORT aus dem Smartphone-Speicher laden (0 Sekunden Wartezeit)
+    const gespeicherteDaten = localStorage.getItem(CACHE_KEY);
+    let hatCache = false;
+    if (gespeicherteDaten) {
+      try {
+        const parsed = JSON.parse(gespeicherteDaten);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          initDropdownUndFilter(parsed, true);
+          hatCache = true;
+          syncStatus.style.display = "block";
+        }
+      } catch (e) {
+        localStorage.removeItem(CACHE_KEY);
+      }
+    }
+
+    // 2. IM HINTERGRUND frische Daten von Google Sheets holen
+    window.tourenGeladen = function(frischeDaten) {
+      syncStatus.style.display = "none";
+      const neuerJson = JSON.stringify(frischeDaten);
+
+      // Nur neu rendern, wenn wirklich neue Touren dazugekommen sind oder noch kein Cache da war
+      if (!hatCache || neuerJson !== gespeicherteDaten) {
+        localStorage.setItem(CACHE_KEY, neuerJson);
+        initDropdownUndFilter(frischeDaten, !hatCache);
+      }
     };
 
     const script = document.createElement("script");
     script.src = SCRIPT_URL + "?callback=tourenGeladen";
     script.onerror = () => {
-      document.getElementById("results").innerHTML = '<div class="status-msg">Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.</div>';
+      syncStatus.style.display = "none";
+      if (!hatCache) {
+        document.getElementById("results").innerHTML = '<div class="status-msg">Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.</div>';
+      }
     };
     document.body.appendChild(script);
   });
+
   function onAnlassChange() {
     const sel = document.getElementById("anlass-select");
     const inp = document.getElementById("anlass");
@@ -132,87 +187,76 @@
     }
   }
 
-
   function toggleFilter(id) {
-    const cb = document.getElementById(id);
-    cb.checked = !cb.checked;
-    document.getElementById("toggle-" + id).classList.toggle("active", cb.checked);
-  }
-
-  function toggleChip(el, name) {
-    const input = document.getElementById("begleiter");
-    let teile = input.value.split(",").map(s => s.trim()).filter(s => s !== "");
-    if (teile.includes(name)) {
-      teile = teile.filter(s => s !== name);
-      el.classList.remove("active");
-    } else {
-      teile.push(name);
-      el.classList.add("active");
-    }
-    input.value = teile.join(", ");
-  }
-
-  function resetForm() {
-    ["jahr", "anlass", "begleiter", "freitext"].forEach(id => document.getElementById(id).value = "");
-    ["ski", "klettern"].forEach(id => {
-      document.getElementById(id).checked = false;
-      document.getElementById("toggle-" + id).classList.remove("active");
-      document.getElementById("anlass-select").value = ""; document.getElementById("anlass").style.display = "none";
-    });
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-    filterTouren();
-  }
-
-  function filterTouren() {
-    const fJahr = document.getElementById("jahr").value;
-    const fAnlass = document.getElementById("anlass").value.trim().toLowerCase();
-    const fSki = document.getElementById("ski").checked;
-    const fKlettern = document.getElementById("klettern").checked;
-    const fBegleiterRaw = document.getElementById("begleiter").value.trim().toLowerCase();
-    const fText = document.getElementById("freitext").value.trim().toLowerCase();
-    const begleiterListe = fBegleiterRaw ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "") : [];
-
-    const gefiltert = alleTouren.filter(t => {
-      if (fJahr && String(t.jahr) !== String(fJahr)) return false;
-      if (fAnlass && !t.anlass.toLowerCase().includes(fAnlass)) return false;
-      if (fSki && !t.ski) return false;
-      if (fKlettern && !t.klettern) return false;
-      if (begleiterListe.length > 0 && !begleiterListe.every(name => t.begleiter.toLowerCase().includes(name))) return false;
-      if (fText) {
-        const suchText = [t.datum, t.datumKurz, t.monatName, t.wochentag, t.ziel, t.anlass, t.route, t.begleiter, t.anmerkungen].join(" ").toLowerCase();
-        if (!suchText.includes(fText)) return false;
-      }
-      return true;
-    });
-    renderErgebnisse(gefiltert);
-  }
-
-  function renderErgebnisse(liste) {
-    const resultsDiv = document.getElementById("results");
-    const statsDiv = document.getElementById("stats");
-    if (liste.length === 0) {
-      statsDiv.style.display = "none";
-      resultsDiv.innerHTML = '<div class="status-msg">Keine Touren für diese Auswahl gefunden.</div>';
-      return;
-    }
-    const summeHm = liste.reduce((sum, t) => sum + (t.hm || 0), 0);
-    document.getElementById("stat-anzahl").textContent = "Anzahl: " + liste.length;
-    document.getElementById("stat-hm").textContent = "Summe Hm: " + summeHm.toLocaleString("de-AT") + " Hm";
-    statsDiv.style.display = "flex";
-
-    resultsDiv.innerHTML = liste.map(t => {
-      let badges = "";
-      if (t.hoehe) badges += '<span class="badge">&#9968;&#65039; ' + t.hoehe.toLocaleString("de-AT") + ' m</span>';
-      if (t.hm) badges += '<span class="badge hm">&#8599;&#65039; ' + t.hm.toLocaleString("de-AT") + ' Hm</span>';
-      if (t.hmh) badges += '<span class="badge speed">&#9889; ' + t.hmh + ' Hm/h</span>';
-      if (t.ski) badges += '<span class="badge">&#9975;&#65039; Ski</span>';
-      if (t.klettern) badges += '<span class="badge">&#129495; Klettern</span>';
-
-      return '<div class="tour-card"><div class="tour-top"><span><strong>' + t.wochentag + '</strong> ' + t.datum + '</span><span>' + (t.anlass ? '&#127991;&#65039; ' + t.anlass : '') + '</span></div><h3 class="tour-title">' + t.ziel + '</h3>' + (t.route ? '<div class="tour-route">&#129406; ' + t.route + '</div>' : '') + '<div class="badges">' + badges + '</div>' + (t.begleiter ? '<div class="tour-people">&#128101; <strong>Begleiter:</strong> ' + t.begleiter + '</div>' : '') + (t.anmerkungen ? '<div class="tour-notes">' + t.anmerkungen + '</div>' : '') + '</div>';
-    }).join("");
-  }
-
-  document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
-</script>
-</body>
-</html>
+const cb = document.getElementById(id);
+cb.checked = !cb.checked;
+document.getElementById("toggle-" + id).classList.toggle("active", cb.checked);
+}
+function toggleChip(el, name) {
+const input = document.getElementById("begleiter");
+let teile = input.value.split(",").map(s => s.trim()).filter(s => s !== "");
+if (teile.includes(name)) {
+teile = teile.filter(s => s !== name);
+el.classList.remove("active");
+} else {
+teile.push(name);
+el.classList.add("active");
+}
+input.value = teile.join(", ");
+}
+function resetForm() {
+["jahr", "anlass", "begleiter", "freitext"].forEach(id => document.getElementById(id).value = "");
+["ski", "klettern"].forEach(id => {
+document.getElementById(id).checked = false;
+document.getElementById("toggle-" + id).classList.remove("active");
+});
+document.getElementById("anlass-select").value = "";
+document.getElementById("anlass").style.display = "none";
+document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+filterTouren();
+}
+function filterTouren() {
+const fJahr = document.getElementById("jahr").value;
+const fAnlass = document.getElementById("anlass").value.trim().toLowerCase();
+const fSki = document.getElementById("ski").checked;
+const fKlettern = document.getElementById("klettern").checked;
+const fBegleiterRaw = document.getElementById("begleiter").value.trim().toLowerCase();
+const fText = document.getElementById("freitext").value.trim().toLowerCase();
+const begleiterListe = fBegleiterRaw ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "") : [];
+const gefiltert = alleTouren.filter(t => {
+if (fJahr && String(t.jahr) !== String(fJahr)) return false;
+if (fAnlass && !t.anlass.toLowerCase().includes(fAnlass)) return false;
+if (fSki && !t.ski) return false;
+if (fKlettern && !t.klettern) return false;
+if (begleiterListe.length > 0 && !begleiterListe.every(name => t.begleiter.toLowerCase().includes(name))) return false;
+if (fText) {
+const suchText = [t.datum, t.datumKurz, t.monatName, t.wochentag, t.ziel, t.anlass, t.route, t.begleiter, t.anmerkungen].join(" ").toLowerCase();
+if (!suchText.includes(fText)) return false;
+}
+return true;
+});
+renderErgebnisse(gefiltert);
+}
+function renderErgebnisse(liste) {
+const resultsDiv = document.getElementById("results");
+const statsDiv = document.getElementById("stats");
+if (liste.length === 0) {
+statsDiv.style.display = "none";
+resultsDiv.innerHTML = 'Keine Touren für diese Auswahl gefunden.';
+return;
+}
+const summeHm = liste.reduce((sum, t) => sum + (t.hm || 0), 0);
+document.getElementById("stat-anzahl").textContent = "Anzahl: " + liste.length;
+document.getElementById("stat-hm").textContent = "Summe Hm: " + summeHm.toLocaleString("de-AT") + " Hm";
+statsDiv.style.display = "flex";
+resultsDiv.innerHTML = liste.map(t => {
+let badges = "";
+if (t.hoehe) badges += '⛰️ ' + t.hoehe.toLocaleString("de-AT") + ' m';
+if (t.hm) badges += '↗️ ' + t.hm.toLocaleString("de-AT") + ' Hm';
+if (t.hmh) badges += '⚡ ' + t.hmh + ' Hm/h';
+if (t.ski) badges += '⛷️ Ski';
+if (t.klettern) badges += '🧗 Klettern';
+return '' + t.wochentag + ' ' + t.datum + '' + (t.anlass ? '🏷️ ' + t.anlass : '') + '' + t.ziel + '' + (t.route ? '🥾 ' + t.route + '' : '') + '' + badges + '' + (t.begleiter ? '👥 Begleiter: ' + t.begleiter + '' : '') + (t.anmerkungen ? '' + t.anmerkungen + '' : '') + '';
+}).join("");
+}
+document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
