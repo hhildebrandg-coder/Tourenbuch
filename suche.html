@@ -103,16 +103,38 @@
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7GOJnl_pccPiVk-byUtSwHieSJs5euBxZHrXKiuu5XVgMVTZLegzB1BypmmvDkwQdNg/exec";
-  const CACHE_KEY = "tourenbuch_cache_v1";
+  const SCRIPT_URL = "https://google.com";
+  const CACHE_NAME = "tourenbuch-data-v1";
+  const CACHE_KEY_REQ = "/touren-cache.json";
   let alleTouren = [];
 
-  function initDropdownUndFilter(daten, ausCache) {
+  async function leseDauerhaftenCache() {
+    if (!("caches" in window)) return null;
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const response = await cache.match(CACHE_KEY_REQ);
+      return response ? await response.json() : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function schreibeDauerhaftenCache(daten) {
+    if (!("caches" in window)) return;
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const response = new Response(JSON.stringify(daten), {
+        headers: { "Content-Type": "application/json" }
+      });
+      await cache.put(CACHE_KEY_REQ, response);
+    } catch (e) {}
+  }
+
+  function initDropdownUndFilter(daten, jahrVorauswaehlen) {
     alleTouren = daten;
     const jahrSelect = document.getElementById("jahr");
     const bisherigeAuswahl = jahrSelect.value;
 
-    // Dropdown sauber neu aufbauen, damit beim Hintergrund-Update nichts doppelt erscheint
     jahrSelect.innerHTML = '<option value="">Alle Jahre</option>';
     const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
     Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
@@ -122,9 +144,9 @@
       jahrSelect.appendChild(opt);
     });
 
-    if (bisherigeAuswahl && jahreSet.has(Number(bisherigeAuswahl)) || jahreSet.has(bisherigeAuswahl)) {
+    if (bisherigeAuswahl && (jahreSet.has(Number(bisherigeAuswahl)) || jahreSet.has(bisherigeAuswahl))) {
       jahrSelect.value = bisherigeAuswahl;
-    } else if (ausCache) {
+    } else if (jahrVorauswaehlen) {
       const aktuellesJahr = new Date().getFullYear();
       if (jahreSet.has(aktuellesJahr)) jahrSelect.value = aktuellesJahr;
     }
@@ -132,33 +154,21 @@
     filterTouren();
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("DOMContentLoaded", async () => {
     const syncStatus = document.getElementById("sync-status");
 
-    // 1. SOFORT aus dem Smartphone-Speicher laden (0 Sekunden Wartezeit)
-    const gespeicherteDaten = localStorage.getItem(CACHE_KEY);
+    const cachedDaten = await leseDauerhaftenCache();
     let hatCache = false;
-    if (gespeicherteDaten) {
-      try {
-        const parsed = JSON.parse(gespeicherteDaten);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          initDropdownUndFilter(parsed, true);
-          hatCache = true;
-          syncStatus.style.display = "block";
-        }
-      } catch (e) {
-        localStorage.removeItem(CACHE_KEY);
-      }
+    if (Array.isArray(cachedDaten) && cachedDaten.length > 0) {
+      initDropdownUndFilter(cachedDaten, true);
+      hatCache = true;
+      if (syncStatus) syncStatus.style.display = "block";
     }
 
-    // 2. IM HINTERGRUND frische Daten von Google Sheets holen
-    window.tourenGeladen = function(frischeDaten) {
-      syncStatus.style.display = "none";
-      const neuerJson = JSON.stringify(frischeDaten);
-
-      // Nur neu rendern, wenn wirklich neue Touren dazugekommen sind oder noch kein Cache da war
-      if (!hatCache || neuerJson !== gespeicherteDaten) {
-        localStorage.setItem(CACHE_KEY, neuerJson);
+    window.tourenGeladen = async function(frischeDaten) {
+      if (syncStatus) syncStatus.style.display = "none";
+      await schreibeDauerhaftenCache(frischeDaten);
+      if (!hatCache || JSON.stringify(frischeDaten) !== JSON.stringify(cachedDaten)) {
         initDropdownUndFilter(frischeDaten, !hatCache);
       }
     };
@@ -166,7 +176,7 @@
     const script = document.createElement("script");
     script.src = SCRIPT_URL + "?callback=tourenGeladen";
     script.onerror = () => {
-      syncStatus.style.display = "none";
+      if (syncStatus) syncStatus.style.display = "none";
       if (!hatCache) {
         document.getElementById("results").innerHTML = '<div class="status-msg">Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.</div>';
       }
@@ -178,16 +188,15 @@
     const sel = document.getElementById("anlass-select");
     const inp = document.getElementById("anlass");
     if (sel.value === "FREITEXT") {
-      inp.style.display = "block";
-      inp.value = "";
-      inp.focus();
-    } else {
-      inp.style.display = "none";
-      inp.value = sel.value;
-    }
-  }
-
-  function toggleFilter(id) {
+inp.style.display = "block";
+inp.value = "";
+inp.focus();
+} else {
+inp.style.display = "none";
+inp.value = sel.value;
+}
+}
+function toggleFilter(id) {
 const cb = document.getElementById(id);
 cb.checked = !cb.checked;
 document.getElementById("toggle-" + id).classList.toggle("active", cb.checked);
@@ -260,3 +269,6 @@ return '' + t.wochentag + ' ' + t.datum + '' + (t.anlass ? '🏷️ ' + t.anlass
 }).join("");
 }
 document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
+  </script>
+</body>
+</html>
