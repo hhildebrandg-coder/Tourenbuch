@@ -119,6 +119,18 @@
     };
     document.body.appendChild(script);
   });
+  function onAnlassChange() {
+    const sel = document.getElementById("anlass-select");
+    const inp = document.getElementById("anlass");
+    if (sel.value === "FREITEXT") {
+      inp.style.display = "block";
+      inp.value = "";
+      inp.focus();
+    } else {
+      inp.style.display = "none";
+      inp.value = sel.value;
+    }
+  }
 
 
   function toggleFilter(id) {
