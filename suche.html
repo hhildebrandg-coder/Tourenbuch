@@ -52,14 +52,16 @@
     <div class="form-group">
           <div class="row-2 form-group">
       <div><label for="jahr">Jahr</label><select id="jahr"><option value="">Alle Jahre</option></select></div>
-            <div>
-        <label for="anlass">Anlass</label>
-        <input type="text" id="anlass" list="anlass-liste" placeholder="Auswahl oder Text...">
-        <datalist id="anlass-liste">
-          <option value="Vollmond">
-          <option value="Sommer am Berg">
-          <option value="Gruppenskiwoche">
-        </datalist>
+                  <div>
+        <label for="anlass-select">Anlass</label>
+        <select id="anlass-select" onchange="onAnlassChange()">
+          <option value="">Alle Anlässe</option>
+          <option value="Vollmond">Vollmond</option>
+          <option value="Sommer am Berg">Sommer am Berg</option>
+          <option value="Gruppenskiwoche">Gruppenskiwoche</option>
+          <option value="FREITEXT">✏️ Freitext eingeben...</option>
+        </select>
+        <input type="text" id="anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
       </div>
     </div>
       <label>Disziplin</label>
