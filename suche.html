@@ -124,7 +124,7 @@
 
     <div class="form-group" style="margin-bottom:0;">
       <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
-     <input type="text" id="freitext" list="liste-freitext" placeholder="z.B. Schöckl, Jänner, Schnee...">
+     <input type="text" id="freitext" list="liste-freitext" placeholder="z.B. Biwak, Jänner, Schnee...">
 <datalist id="liste-freitext"></datalist>
 
     </div>
@@ -173,10 +173,12 @@
     const anlassSet = new Set();
     const begleiterSet = new Set();
     const zielSet = new Set();
+    const routeSet = new Set();
 
     touren.forEach(t => {
       if (t.anlass) anlassSet.add(t.anlass.trim());
       if (t.ziel) zielSet.add(t.ziel.trim());
+      if (t.route) routeSet.add(t.route.trim());
       if (t.begleiter) {
         t.begleiter.split(",").forEach(name => {
           const sauber = name.trim();
@@ -198,10 +200,10 @@
 
     fuelleDatalist("liste-anlass", anlassSet);
     fuelleDatalist("liste-begleiter", begleiterSet);
-    fuelleDatalist("liste-freitext", zielSet);
     fuelleDatalist("liste-tourenziel", zielSet);
-
+    fuelleDatalist("liste-freitext", routeSet);
   }
+
 
   function initDropdownUndFilter(daten, jahrVorauswaehlen) {
     alleTouren = daten;
