@@ -68,7 +68,9 @@
             <option value="Gruppenskiwoche">Gruppenskiwoche</option>
             <option value="FREITEXT">✏️ Freitext eingeben...</option>
           </select>
-          <input type="text" id="anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
+          <input type="text" id="anlass" list="liste-anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
+<datalist id="liste-anlass"></datalist>
+
         </div>
       </div>
       <label>Disziplin</label>
@@ -80,7 +82,9 @@
 
     <div class="form-group">
       <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
-      <input type="text" id="begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
+     <input type="text" id="begleiter" list="liste-begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
+<datalist id="liste-begleiter"></datalist>
+
       <div class="chips">
         <span class="chip" onclick="toggleChip(this, 'Gerti')">Gerti</span>
         <span class="chip" onclick="toggleChip(this, 'Franzi')">Franzi</span>
@@ -92,7 +96,9 @@
 
     <div class="form-group" style="margin-bottom:0;">
       <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
-      <input type="text" id="freitext" placeholder="z.B. Schöckl, Jänner, Schnee...">
+     <input type="text" id="freitext" list="liste-freitext" placeholder="z.B. Schöckl, Jänner, Schnee...">
+<datalist id="liste-freitext"></datalist>
+
     </div>
 
     <div class="btn-row">
