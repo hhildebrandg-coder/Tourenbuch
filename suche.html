@@ -116,6 +116,11 @@
         <span class="chip" onclick="toggleChip(this, 'Christl')">Christl</span>
       </div>
     </div>
+    <div class="form-group">
+      <label for="tourenziel">Tourenziel (HP)</label>
+      <input type="text" id="tourenziel" list="liste-tourenziel" placeholder="Gipfel / Ziel auswählen oder tippen...">
+      <datalist id="liste-tourenziel"></datalist>
+    </div>
 
     <div class="form-group" style="margin-bottom:0;">
       <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
@@ -133,6 +138,8 @@
   <div id="sync-status" class="sync-hint" style="display:none;">🔄 Aktualisiere im Hintergrund...</div>
   <div id="stats" class="stats-bar" style="display:none;"><span id="stat-anzahl">Anzahl: 0</span><span id="stat-hm">Summe Hm: 0 Hm</span></div>
   <div id="results"><div class="status-msg">Lade Tourendaten...</div></div>
+    <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Nach oben">⬆️</button>
+
 </div>
 
 <script>
@@ -192,6 +199,8 @@
     fuelleDatalist("liste-anlass", anlassSet);
     fuelleDatalist("liste-begleiter", begleiterSet);
     fuelleDatalist("liste-freitext", zielSet);
+    fuelleDatalist("liste-tourenziel", zielSet);
+
   }
 
   function initDropdownUndFilter(daten, jahrVorauswaehlen) {
@@ -280,7 +289,7 @@ el.classList.add("active");
 input.value = teile.join(", ");
 }
 function resetForm() {
-["jahr", "anlass", "begleiter", "freitext"].forEach(id => document.getElementById(id).value = "");
+["jahr", "anlass", "begleiter", "tourenziel", "freitext"].forEach(id => document.getElementById(id).value = "");
 ["ski", "klettern"].forEach(id => {
 document.getElementById(id).checked = false;
 document.getElementById("toggle-" + id).classList.remove("active");
@@ -297,12 +306,16 @@ const fSki = document.getElementById("ski").checked;
 const fKlettern = document.getElementById("klettern").checked;
 const fBegleiterRaw = document.getElementById("begleiter").value.trim().toLowerCase();
 const fText = document.getElementById("freitext").value.trim().toLowerCase();
+  const fZiel = document.getElementById("tourenziel").value.trim().toLowerCase();
+
 const begleiterListe = fBegleiterRaw ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "") : [];
 const gefiltert = alleTouren.filter(t => {
 if (fJahr && String(t.jahr) !== String(fJahr)) return false;
 if (fAnlass && !t.anlass.toLowerCase().includes(fAnlass)) return false;
 if (fSki && !t.ski) return false;
 if (fKlettern && !t.klettern) return false;
+  if (fZiel && !t.ziel.toLowerCase().includes(fZiel)) return false;
+
 if (begleiterListe.length > 0 && !begleiterListe.every(name => t.begleiter.toLowerCase().includes(name))) return false;
 if (fText) {
 const suchText = [t.datum, t.datumKurz, t.monatName, t.wochentag, t.ziel, t.anlass, t.route, t.begleiter, t.anmerkungen].join(" ").toLowerCase();
@@ -373,6 +386,13 @@ statsDiv.style.display = "flex";
     });
 }
 document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
+  window.addEventListener("scroll", () => {
+  const btn = document.getElementById("scroll-top-btn");
+  if (btn) {
+    btn.style.display = window.scrollY > 400 ? "flex" : "none";
+  }
+});
+
   </script>
 </body>
 </html>
