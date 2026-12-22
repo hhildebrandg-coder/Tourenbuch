@@ -43,6 +43,29 @@
     .tour-notes { font-size: 0.85rem; color: var(--muted); background: #f9fafb; padding: 8px 10px; border-radius: 8px; line-height: 1.4; white-space: pre-line; }
     .status-msg { text-align: center; padding: 24px; color: var(--muted); font-size: 0.95rem; }
     .sync-hint { font-size: 0.75rem; color: var(--muted); text-align: right; margin-bottom: 6px; }
+        #scroll-top-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-size: 1.3rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      padding: 0;
+    }
+    #scroll-top-btn:active {
+      transform: scale(0.94);
+    }
+
   </style>
 </head>
 <body>
