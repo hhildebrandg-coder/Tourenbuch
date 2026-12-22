@@ -139,9 +139,42 @@
       await cache.put(CACHE_KEY_REQ, response);
     } catch (e) {}
   }
+  function fuelleVorschlaege(touren) {
+    const anlassSet = new Set();
+    const begleiterSet = new Set();
+    const zielSet = new Set();
+
+    touren.forEach(t => {
+      if (t.anlass) anlassSet.add(t.anlass.trim());
+      if (t.ziel) zielSet.add(t.ziel.trim());
+      if (t.begleiter) {
+        t.begleiter.split(",").forEach(name => {
+          const sauber = name.trim();
+          if (sauber) begleiterSet.add(sauber);
+        });
+      }
+    });
+
+    const fuelleDatalist = (id, werteSet) => {
+      const dl = document.getElementById(id);
+      if (!dl) return;
+      dl.innerHTML = "";
+      Array.from(werteSet).sort((a, b) => a.localeCompare(b, "de")).forEach(wert => {
+        const opt = document.createElement("option");
+        opt.value = wert;
+        dl.appendChild(opt);
+      });
+    };
+
+    fuelleDatalist("liste-anlass", anlassSet);
+    fuelleDatalist("liste-begleiter", begleiterSet);
+    fuelleDatalist("liste-freitext", zielSet);
+  }
 
   function initDropdownUndFilter(daten, jahrVorauswaehlen) {
     alleTouren = daten;
+        fuelleVorschlaege(alleTouren);
+
     const jahrSelect = document.getElementById("jahr");
     const bisherigeAuswahl = jahrSelect.value;
 
