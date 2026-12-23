@@ -296,24 +296,23 @@ el.classList.add("active");
 input.value = teile.join(", ");
 }
 function resetForm() {
-["jahr", "anlass", "begleiter", "tourenziel", "freitext"].forEach(id => document.getElementById(id).value = "");
-["ski", "klettern"].forEach(id => {
-document.getElementById(id).checked = false;
-document.getElementById("toggle-" + id).classList.remove("active");
-});
-document.getElementById("anlass-select").value = "";
-document.getElementById("anlass").style.display = "none";
-document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  ["jahr", "anlass", "begleiter", "tourenziel", "freitext"].forEach(id => document.getElementById(id).value = "");
+  ["ski", "klettern"].forEach(id => {
+    document.getElementById(id).checked = false;
+    document.getElementById("toggle-" + id).classList.remove("active");
+  });
+  document.getElementById("anlass-select").value = "";
+  document.getElementById("anlass").style.display = "none";
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   document.getElementById("btn-reset").classList.add("active");
-document.querySelector(".card").addEventListener("click", e => {
+  filterTouren();
+}
+  document.querySelector(".card").addEventListener("click", e => {
   if (e.target.id !== "btn-reset") document.getElementById("btn-reset").classList.remove("active");
 });
 document.querySelector(".card").addEventListener("input", () => {
   document.getElementById("btn-reset").classList.remove("active");
 });
-
-filterTouren();
-}
 function filterTouren() {
 const fJahr = document.getElementById("jahr").value;
 const fAnlass = document.getElementById("anlass").value.trim().toLowerCase();
