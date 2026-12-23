@@ -30,7 +30,7 @@
     button { padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-reset { background: #e5e7eb; color: var(--text); -webkit-tap-highlight-color: transparent; transition: background-color 0.15s, color 0.15s; }
-.btn-reset:active { background: #dc2626; color: #ffffff; }
+    .btn-reset:active { background: #dc2626; color: #ffffff; }
     .stats-bar { display: flex; justify-content: space-between; background: var(--light); color: var(--primary); padding: 12px 16px; border-radius: 12px; font-weight: 700; margin-bottom: 14px; font-size: 0.95rem; }
     .tour-card { background: #fff; border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid var(--primary); }
     .tour-top { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
@@ -303,8 +303,14 @@ function resetForm() {
   document.getElementById("anlass-select").value = "";
   document.getElementById("anlass").style.display = "none";
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  
+  const btn = document.getElementById("btn-reset");
+  btn.classList.add("active");
+  setTimeout(() => btn.classList.remove("active"), 500);
+  
   filterTouren();
 }
+
  
 function filterTouren() {
 const fJahr = document.getElementById("jahr").value;
