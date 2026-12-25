@@ -401,15 +401,16 @@ function renderErgebnisse(liste) {
         if (t.route) {
       const route = document.createElement("div");
       route.className = "tour-route";
-      if (t.routeUrl) {
-        route.innerHTML = '🥾 <a href="' + t.routeUrl + '" target="_blank" rel="noopener noreferrer" style="color: #1b6535; font-weight: 600; text-decoration: underline;">' + t.route + ' 🔗</a>';
-      } else {
-        route.textContent = "🥾 " + t.route;
-      }
-      card.appendChild(route);
-    }
-
-
+      if (t.route) {
+  const route = document.createElement("div");
+  route.className = "tour-route";
+  if (t.routeUrl) {
+    route.innerHTML = '🥾 <a href="' + t.routeUrl + '" target="_blank" rel="noopener noreferrer" style="color: #1b6535; font-weight: 600; text-decoration: underline;">' + t.route + ' 🔗</a>';
+  } else {
+    route.textContent = "🥾 " + t.route;
+  }
+  card.appendChild(route);
+}
     const badges = document.createElement("div");
     badges.className = "badges";
     if (t.hoehe) badges.innerHTML += '<span class="badge">⛰️ ' + t.hoehe.toLocaleString("de-AT") + ' m</span>';
