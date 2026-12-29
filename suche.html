@@ -88,18 +88,21 @@
       <datalist id="liste-anlass"></datalist>
     </div>
 
-    <div class="form-group">
-      <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
-      <input type="text" id="begleiter" list="liste-begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
-      <datalist id="liste-begleiter"></datalist>
-
-      <div class="chips">
+        <div class="form-group">
+      <label>Begleiter</label>
+      <div class="chips" style="margin-top: 0; margin-bottom: 8px;">
         <span class="chip" onclick="toggleChip(this, 'Gerti')">Gerti</span>
         <span class="chip" onclick="toggleChip(this, 'Franzi')">Franzi</span>
         <span class="chip" onclick="toggleChip(this, 'Tine Sp.')">Tine Sp.</span>
         <span class="chip" onclick="toggleChip(this, 'Jim')">Jim</span>
         <span class="chip" onclick="toggleChip(this, 'Christl')">Christl</span>
       </div>
+
+      <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
+      <input type="text" id="begleiter" list="liste-begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
+      <datalist id="liste-begleiter"></datalist>
+    </div>
+
     </div>
 
     <div class="form-group">
