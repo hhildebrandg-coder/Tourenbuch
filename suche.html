@@ -88,7 +88,7 @@
       <datalist id="liste-anlass"></datalist>
     </div>
 
-         <div class="form-group">
+    <div class="form-group">
       <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
       <div class="chips" style="margin-top: 0; margin-bottom: 8px;">
         <span class="chip" onclick="toggleChip(this, 'Gerti')">Gerti</span>
@@ -100,7 +100,6 @@
       <input type="text" id="begleiter" list="liste-begleiter" placeholder="weitere Begleiter...">
       <datalist id="liste-begleiter"></datalist>
     </div>
-
 
     <div class="form-group">
       <label>Disziplin</label>
@@ -128,7 +127,7 @@
   <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Nach oben">⬆️</button>
 </div>
 <script>
-   const SCRIPT_URL = ["https:/", "https://google.com", "macros", "s", "AKfycbw7GOJnl_pccPiVk-byUtSwHieSJs5euBxZHrXKiuu5XVgMVTZLegzB1BypmmvDkwQdNg", "exec"].join("/");
+  const SCRIPT_URL = atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J3N0dPSm5sX3BjY1BpVmstYnlVdFN3SGllU0pzNWV1QnhaSHJYS2l1dTVYVmFHVlRaTGVnckIxQnlwbW12RGt3UWROZy9leGVj");
   const CACHE_NAME = "tourenbuch-data-v3";
   const CACHE_KEY_REQ = "/touren-cache.json";
   let alleTouren = [];
@@ -189,6 +188,7 @@
     fuelleDatalist("liste-tourenziel", zielSet);
     fuelleDatalist("liste-freitext", routeSet);
   }
+
   function initDropdownUndFilter(daten, jahrVorauswaehlen) {
     alleTouren = daten;
     fuelleVorschlaege(alleTouren);
@@ -331,6 +331,7 @@
     });
     renderErgebnisse(gefiltert);
   }
+
   function openSheetRow(url) {
     if (!url) {
       alert("Für diesen Eintrag ist noch kein Tabellen-Link hinterlegt.");
@@ -388,12 +389,22 @@
       leftSpan.append(strongDay, " " + t.datum + (t.anlass ? "  •  🏷️ " + t.anlass : ""));
       top.appendChild(leftSpan);
 
-      if (t.sheetUrl) {
+           if (t.sheetUrl) {
         const linkBtn = document.createElement("a");
-        linkBtn.href = "javascript:void(0)";
+        linkBtn.href = "#";
         linkBtn.textContent = "📄 Tabelle";
-        linkBtn.style.cssText = "color: #1b6535; font-weight: 600; text-decoration: none; background: #e8f3ec; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; white-space: nowrap;";
-        linkBtn.onclick = () => openSheetRow(t.sheetUrl);
+        linkBtn.style.color = "#1b6535";
+        linkBtn.style.fontWeight = "600";
+        linkBtn.style.textDecoration = "none";
+        linkBtn.style.background = "#e8f3ec";
+        linkBtn.style.padding = "3px 8px";
+        linkBtn.style.borderRadius = "6px";
+        linkBtn.style.fontSize = "0.8rem";
+        linkBtn.style.whiteSpace = "nowrap";
+        linkBtn.onclick = (e) => {
+          e.preventDefault();
+          openSheetRow(t.sheetUrl);
+        };
         top.appendChild(linkBtn);
       }
       card.appendChild(top);
@@ -411,7 +422,9 @@
           rLink.href = t.routeUrl;
           rLink.target = "_blank";
           rLink.rel = "noopener noreferrer";
-          rLink.style.cssText = "color: #1b6535; font-weight: 600; text-decoration: underline;";
+          rLink.style.color = "#1b6535";
+          rLink.style.fontWeight = "600";
+          rLink.style.textDecoration = "underline";
           rLink.textContent = t.route + " 🔗";
           route.append("🥾 ", rLink);
         } else {
