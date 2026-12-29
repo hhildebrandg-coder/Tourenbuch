@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Tourenbuch Suche</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231b6535%22/><text x=%2250%22 y=%2270%22 font-size=%2262%22 text-anchor=%22middle%22>🏔️</text></svg>">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231b6535%22/><text x=%2250%22 y=%2270%22 font-size=%2262%22 text-anchor=%22middle%22>🏔️</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b6535'/><text x='50' y='70' font-size='62' text-anchor='middle'>🏔️</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b6535'/><text x='50' y='70' font-size='62' text-anchor='middle'>🏔️</text></svg>">
   <meta name="theme-color" content="#1b6535">
 
   <style>
@@ -45,27 +45,11 @@
     .status-msg { text-align: center; padding: 24px; color: var(--muted); font-size: 0.95rem; }
     .sync-hint { font-size: 0.75rem; color: var(--muted); text-align: right; margin-bottom: 6px; }
     #scroll-top-btn {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      font-size: 1.3rem;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      z-index: 999;
-      padding: 0;
+      position: fixed; bottom: 22px; right: 22px; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--primary); color: #fff; border: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      font-size: 1.3rem; display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 999; padding: 0;
     }
-    #scroll-top-btn:active {
-      transform: scale(0.94);
-    }
+    #scroll-top-btn:active { transform: scale(0.94); }
   </style>
 </head>
 <body>
@@ -144,7 +128,7 @@
   <button id="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Nach oben">⬆️</button>
 </div>
 <script>
-  const SCRIPT_URL = "https://google.com";
+  const SCRIPT_URL = "https://" + "https://google.com";
   const CACHE_NAME = "tourenbuch-data-v3";
   const CACHE_KEY_REQ = "/touren-cache.json";
   let alleTouren = [];
@@ -205,7 +189,6 @@
     fuelleDatalist("liste-tourenziel", zielSet);
     fuelleDatalist("liste-freitext", routeSet);
   }
-
   function initDropdownUndFilter(daten, jahrVorauswaehlen) {
     alleTouren = daten;
     fuelleVorschlaege(alleTouren);
@@ -213,7 +196,12 @@
     const jahrSelect = document.getElementById("jahr");
     const bisherigeAuswahl = jahrSelect.value;
 
-    jahrSelect.innerHTML = '<option value="">Alle Jahre</option>';
+    jahrSelect.innerHTML = "";
+    const optAlle = document.createElement("option");
+    optAlle.value = "";
+    optAlle.textContent = "Alle Jahre";
+    jahrSelect.appendChild(optAlle);
+
     const jahreSet = new Set(alleTouren.map(t => t.jahr).filter(j => j !== ""));
     Array.from(jahreSet).sort((a, b) => b - a).forEach(j => {
       const opt = document.createElement("option");
@@ -257,7 +245,12 @@
     script.onerror = () => {
       if (syncStatus) syncStatus.style.display = "none";
       if (!hatCache) {
-        document.getElementById("results").innerHTML = '<div class="status-msg">Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.</div>';
+        const res = document.getElementById("results");
+        res.innerHTML = "";
+        const msg = document.createElement("div");
+        msg.className = "status-msg";
+        msg.textContent = 'Verbindung blockiert. Bitte Zugriff im Script auf "Jeder" prüfen.';
+        res.appendChild(msg);
       }
     };
     document.body.appendChild(script);
@@ -338,7 +331,6 @@
     });
     renderErgebnisse(gefiltert);
   }
-
   function openSheetRow(url) {
     if (!url) {
       alert("Für diesen Eintrag ist noch kein Tabellen-Link hinterlegt.");
@@ -357,12 +349,23 @@
     }
   }
 
+  function addBadge(parent, text, extraClass) {
+    const span = document.createElement("span");
+    span.className = extraClass ? "badge " + extraClass : "badge";
+    span.textContent = text;
+    parent.appendChild(span);
+  }
+
   function renderErgebnisse(liste) {
     const resultsDiv = document.getElementById("results");
     const statsDiv = document.getElementById("stats");
     if (liste.length === 0) {
       statsDiv.style.display = "none";
-      resultsDiv.innerHTML = '<div class="status-msg">Keine Touren für diese Auswahl gefunden.</div>';
+      resultsDiv.innerHTML = "";
+      const empty = document.createElement("div");
+      empty.className = "status-msg";
+      empty.textContent = "Keine Touren für diese Auswahl gefunden.";
+      resultsDiv.appendChild(empty);
       return;
     }
     const summeHm = liste.reduce((sum, t) => sum + (t.hm || 0), 0);
@@ -380,7 +383,9 @@
       top.style.alignItems = "center";
 
       const leftSpan = document.createElement("span");
-      leftSpan.innerHTML = "<strong>" + t.wochentag + "</strong> " + t.datum + (t.anlass ? " &nbsp;•&nbsp; 🏷️ " + t.anlass : "");
+      const strongDay = document.createElement("strong");
+      strongDay.textContent = t.wochentag;
+      leftSpan.append(strongDay, " " + t.datum + (t.anlass ? "  •  🏷️ " + t.anlass : ""));
       top.appendChild(leftSpan);
 
       if (t.sheetUrl) {
@@ -391,7 +396,6 @@
         linkBtn.onclick = () => openSheetRow(t.sheetUrl);
         top.appendChild(linkBtn);
       }
-
       card.appendChild(top);
 
       const title = document.createElement("h3");
@@ -403,39 +407,53 @@
         const route = document.createElement("div");
         route.className = "tour-route";
         if (t.routeUrl) {
-route.innerHTML = '🥾 ' + t.route + ' 🔗';
-} else {
-route.textContent = "🥾 " + t.route;
-}
-card.appendChild(route);
-}
-const badges = document.createElement("div");
-badges.className = "badges";
-if (t.hoehe) badges.innerHTML += '⛰️ ' + t.hoehe.toLocaleString("de-AT") + ' m';
-if (t.hm) badges.innerHTML += '↗️ ' + t.hm.toLocaleString("de-AT") + ' Hm';
-if (t.hmh) badges.innerHTML += '⚡ ' + t.hmh + ' Hm/h';
-if (t.ski) badges.innerHTML += '⛷️ Ski';
-if (t.klettern) badges.innerHTML += '🧗 Klettern';
-card.appendChild(badges);
-if (t.begleiter) {
-const people = document.createElement("div");
-people.className = "tour-people";
-people.innerHTML = "👥 Begleiter: " + t.begleiter;
-card.appendChild(people);
-}
-if (t.anmerkungen) {
-const notes = document.createElement("div");
-notes.className = "tour-notes";
-notes.textContent = t.anmerkungen;
-card.appendChild(notes);
-}
-resultsDiv.appendChild(card);
-});
-}
-document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
-window.addEventListener("scroll", () => {
-const btn = document.getElementById("scroll-top-btn");
-if (btn) {
-btn.style.display = window.scrollY > 400 ? "flex" : "none";
-}
-});
+          const rLink = document.createElement("a");
+          rLink.href = t.routeUrl;
+          rLink.target = "_blank";
+          rLink.rel = "noopener noreferrer";
+          rLink.style.cssText = "color: #1b6535; font-weight: 600; text-decoration: underline;";
+          rLink.textContent = t.route + " 🔗";
+          route.append("🥾 ", rLink);
+        } else {
+          route.textContent = "🥾 " + t.route;
+        }
+        card.appendChild(route);
+      }
+
+      const badges = document.createElement("div");
+      badges.className = "badges";
+      if (t.hoehe) addBadge(badges, "⛰️ " + t.hoehe.toLocaleString("de-AT") + " m");
+      if (t.hm) addBadge(badges, "↗️ " + t.hm.toLocaleString("de-AT") + " Hm", "hm");
+      if (t.hmh) addBadge(badges, "⚡ " + t.hmh + " Hm/h", "speed");
+      if (t.ski) addBadge(badges, "⛷️ Ski");
+      if (t.klettern) addBadge(badges, "🧗 Klettern");
+      card.appendChild(badges);
+
+      if (t.begleiter) {
+        const people = document.createElement("div");
+        people.className = "tour-people";
+        const bLabel = document.createElement("strong");
+        bLabel.textContent = "Begleiter: ";
+        people.append("👥 ", bLabel, t.begleiter);
+        card.appendChild(people);
+      }
+
+      if (t.anmerkungen) {
+        const notes = document.createElement("div");
+        notes.className = "tour-notes";
+        notes.textContent = t.anmerkungen;
+        card.appendChild(notes);
+      }
+
+      resultsDiv.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
+  window.addEventListener("scroll", () => {
+    const btn = document.getElementById("scroll-top-btn");
+    if (btn) btn.style.display = window.scrollY > 400 ? "flex" : "none";
+  });
+</script>
+</body>
+</html>
