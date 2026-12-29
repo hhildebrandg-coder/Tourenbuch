@@ -78,7 +78,7 @@
     <a href="index.html" style="background:#1b6535; color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-size:0.85rem; font-weight:600; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; flex-shrink:0;"><span style="color:#ffffff; font-size:1.15rem; font-weight:700; line-height:1;">+</span> Eintragen</a>
   </div>
 
-  <div class="card">
+    <div class="card">
     <!-- 1. Jahr & Tourenziel nebeneinander -->
     <div class="form-group" style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px;">
       <div>
@@ -91,6 +91,58 @@
         <datalist id="liste-tourenziel"></datalist>
       </div>
     </div>
+
+    <!-- 2. Anlass -->
+    <div class="form-group">
+      <label for="anlass-select">Anlass</label>
+      <select id="anlass-select" onchange="onAnlassChange()">
+        <option value="">Alle Anlässe</option>
+        <option value="Vollmond">Vollmond</option>
+        <option value="Sommer am Berg">Sommer am Berg</option>
+        <option value="Gruppenskiwoche">Gruppenskiwoche</option>
+        <option value="FREITEXT">✏️ Freitext eingeben...</option>
+      </select>
+      <input type="text" id="anlass" list="liste-anlass" placeholder="Anlass eintippen..." style="display:none; margin-top:6px;">
+      <datalist id="liste-anlass"></datalist>
+    </div>
+
+    <!-- 3. Begleiter -->
+    <div class="form-group">
+      <label for="begleiter">Begleiter (Freitext oder Auswahl)</label>
+      <input type="text" id="begleiter" list="liste-begleiter" placeholder="Name(n) eingeben, z.B. Gerti, Franzi">
+      <datalist id="liste-begleiter"></datalist>
+
+      <div class="chips">
+        <span class="chip" onclick="toggleChip(this, 'Gerti')">Gerti</span>
+        <span class="chip" onclick="toggleChip(this, 'Franzi')">Franzi</span>
+        <span class="chip" onclick="toggleChip(this, 'Tine Sp.')">Tine Sp.</span>
+        <span class="chip" onclick="toggleChip(this, 'Jim')">Jim</span>
+        <span class="chip" onclick="toggleChip(this, 'Christl')">Christl</span>
+      </div>
+    </div>
+
+    <!-- 4. Disziplin -->
+    <div class="form-group">
+      <label>Disziplin</label>
+      <div class="row-2">
+        <div class="toggle-box" id="toggle-ski" onclick="toggleFilter('ski')"><span>⛷️ Ski</span><input type="checkbox" id="ski" style="display:none"></div>
+        <div class="toggle-box" id="toggle-klettern" onclick="toggleFilter('klettern')"><span>🧗 Klettern</span><input type="checkbox" id="klettern" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- 5. Freier Text -->
+    <div class="form-group" style="margin-bottom:0;">
+      <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
+      <input type="text" id="freitext" list="liste-freitext" placeholder="z.B. Biwak, Jänner, Schnee...">
+      <datalist id="liste-freitext"></datalist>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="filterTouren()">Senden</button>
+      <button id="btn-reset" class="btn-reset" onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+
 
     <!-- 2. Anlass -->
     <div class="form-group">
