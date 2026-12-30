@@ -103,13 +103,15 @@
       <datalist id="liste-begleiter"></datalist>
     </div>
 
-    <div class="form-group">
+       <div class="form-group">
       <label>Disziplin</label>
-      <div class="row-2">
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
         <div class="toggle-box" id="toggle-ski" onclick="toggleFilter('ski')"><span>⛷️ Ski</span><input type="checkbox" id="ski" style="display:none"></div>
         <div class="toggle-box" id="toggle-klettern" onclick="toggleFilter('klettern')"><span>🧗 Klettern</span><input type="checkbox" id="klettern" style="display:none"></div>
+        <div class="toggle-box" id="toggle-flug" onclick="toggleFilter('flug')"><span>🪂 Flug</span><input type="checkbox" id="flug" style="display:none"></div>
       </div>
     </div>
+
 
     <div class="form-group" style="margin-bottom:0;">
       <label for="freitext">Freier Text (Gipfel, Route, Monat, Notiz...)</label>
