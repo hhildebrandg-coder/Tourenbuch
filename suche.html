@@ -318,6 +318,7 @@
     const fBegleiterRaw = document.getElementById("begleiter").value.trim().toLowerCase();
     const fText = document.getElementById("freitext").value.trim().toLowerCase();
     const fZiel = document.getElementById("tourenziel").value.trim().toLowerCase();
+    const fFlug = document.getElementById("flug").checked;
 
     const begleiterListe = fBegleiterRaw ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "") : [];
     const gefiltert = alleTouren.filter(t => {
@@ -325,6 +326,7 @@
       if (fAnlass && !t.anlass.toLowerCase().includes(fAnlass)) return false;
       if (fSki && !t.ski) return false;
       if (fKlettern && !t.klettern) return false;
+      if (fFlug && !t.flug) return false;
       if (fZiel && !t.ziel.toLowerCase().includes(fZiel)) return false;
 
       if (begleiterListe.length > 0 && !begleiterListe.every(name => t.begleiter.toLowerCase().includes(name))) return false;
@@ -445,6 +447,7 @@
       if (t.hmh) addBadge(badges, "⚡ " + t.hmh + " Hm/h", "speed");
       if (t.ski) addBadge(badges, "⛷️ Ski");
       if (t.klettern) addBadge(badges, "🧗 Klettern");
+      if (t.flug) addBadge(badges, "🪂 Flug");
       card.appendChild(badges);
 
       if (t.begleiter) {
