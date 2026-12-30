@@ -295,10 +295,10 @@
 
   function resetForm() {
     ["jahr", "anlass", "begleiter", "tourenziel", "freitext"].forEach(id => document.getElementById(id).value = "");
-    ["ski", "klettern"].forEach(id => {
-      document.getElementById(id).checked = false;
-      document.getElementById("toggle-" + id).classList.remove("active");
-    });
+    ["ski", "klettern", "flug"].forEach(id => {
+  document.getElementById(id).checked = false;
+  document.getElementById("toggle-" + id).classList.remove("active");
+});
     document.getElementById("anlass-select").value = "";
     document.getElementById("anlass").style.display = "none";
     document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
