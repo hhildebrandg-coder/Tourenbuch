@@ -312,17 +312,33 @@
     filterTouren();
   }
 
+   function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
   function filterTouren() {
     const fJahr = document.getElementById("jahr").value;
     const fAnlass = document.getElementById("anlass").value.trim().toLowerCase();
     const fSki = document.getElementById("ski").checked;
     const fKlettern = document.getElementById("klettern").checked;
     const fBegleiterRaw = document.getElementById("begleiter").value.trim().toLowerCase();
-    const fText = document.getElementById("freitext").value.trim().toLowerCase();
+    const fTextRaw = document.getElementById("freitext").value.trim();
     const fZiel = document.getElementById("tourenziel").value.trim().toLowerCase();
     const fFlug = document.getElementById("flug").checked;
 
-    const begleiterListe = fBegleiterRaw ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "") : [];
+    const begleiterListe = fBegleiterRaw
+      ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "")
+      : [];
+
+    // Prüfen, ob Freitext in Anführungszeichen steht (z. B. "Linde")
+    const istExakterFreitext = fTextRaw.startsWith('"') && fTextRaw.endsWith('"') && fTextRaw.length > 2;
+    const freitextSuchbegriff = istExakterFreitext
+      ? fTextRaw.slice(1, -1).trim()
+      : fTextRaw.toLowerCase();
+    const freitextRegex = istExakterFreitext
+      ? new RegExp("\\b" + escapeRegex(freitextSuchbegriff) + "\\b", "i")
+      : null;
+
     const gefiltert = alleTouren.filter(t => {
       if (fJahr && String(t.jahr) !== String(fJahr)) return false;
       if (fAnlass && !t.anlass.toLowerCase().includes(fAnlass)) return false;
@@ -331,13 +347,37 @@
       if (fFlug && !t.flug) return false;
       if (fZiel && !t.ziel.toLowerCase().includes(fZiel)) return false;
 
-      if (begleiterListe.length > 0 && !begleiterListe.every(name => t.begleiter.toLowerCase().includes(name))) return false;
-      if (fText) {
-        const suchText = [t.datum, t.datumKurz, t.monatName, t.wochentag, t.ziel, t.anlass, t.route, t.begleiter, t.anmerkungen].join(" ").toLowerCase();
-        if (!suchText.includes(fText)) return false;
+      // Exakter Abgleich pro Begleiter (verhindert "Linde" -> "Dietlinde")
+      if (begleiterListe.length > 0) {
+        const tourBegleiter = (t.begleiter || "")
+          .split(",")
+          .map(b => b.trim().toLowerCase())
+          .filter(b => b !== "");
+
+        const alleGefunden = begleiterListe.every(gesucht => {
+          const nameRegex = new RegExp("\\b" + escapeRegex(gesucht) + "\\b", "i");
+          return tourBegleiter.some(vorhanden => vorhanden === gesucht || nameRegex.test(vorhanden));
+        });
+        if (!alleGefunden) return false;
       }
+
+      // Freier Text: Teilwort-Suche oder exakte Wortsuche bei "..."
+      if (freitextSuchbegriff) {
+        const suchText = [
+          t.datum, t.datumKurz, t.monatName, t.wochentag,
+          t.ziel, t.anlass, t.route, t.begleiter, t.anmerkungen
+        ].join(" ");
+
+        if (istExakterFreitext) {
+          if (!freitextRegex.test(suchText)) return false;
+        } else {
+          if (!suchText.toLowerCase().includes(freitextSuchbegriff)) return false;
+        }
+      }
+
       return true;
     });
+
     renderErgebnisse(gefiltert);
   }
 
