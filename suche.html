@@ -314,11 +314,11 @@
     filterTouren();
   }
 
-     let aktuellesHighlightRegex = null;
-
-  function escapeRegex(str) {
+      function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
+
+    let aktuellesHighlightRegex = null;
 
   function appendHighlightedText(parent, text, regex) {
     if (!text) return;
@@ -329,6 +329,7 @@
     const teile = String(text).split(regex);
     teile.forEach(teil => {
       if (!teil) return;
+      regex.lastIndex = 0;
       if (regex.test(teil)) {
         const mark = document.createElement("mark");
         mark.className = "highlight";
@@ -340,6 +341,7 @@
       regex.lastIndex = 0;
     });
   }
+
 
   function filterTouren() {
     const fJahr = document.getElementById("jahr").value;
