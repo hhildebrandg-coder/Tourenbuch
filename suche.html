@@ -44,6 +44,8 @@
     .badge.speed { background: #eff6ff; color: #1e40af; }
     .tour-people { font-size: 0.85rem; margin-bottom: 6px; }
     .tour-notes { font-size: 0.85rem; color: var(--muted); background: #f9fafb; padding: 8px 10px; border-radius: 8px; line-height: 1.4; white-space: pre-line; }
+    mark.highlight { background: #fef08a; color: #1f2937; padding: 1px 3px; border-radius: 4px; font-weight: 600; }
+
     .status-msg { text-align: center; padding: 24px; color: var(--muted); font-size: 0.95rem; }
     .sync-hint { font-size: 0.75rem; color: var(--muted); text-align: right; margin-bottom: 6px; }
     #scroll-top-btn {
@@ -312,8 +314,31 @@
     filterTouren();
   }
 
-   function escapeRegex(str) {
+     let aktuellesHighlightRegex = null;
+
+  function escapeRegex(str) {
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function appendHighlightedText(parent, text, regex) {
+    if (!text) return;
+    if (!regex) {
+      parent.append(text);
+      return;
+    }
+    const teile = String(text).split(regex);
+    teile.forEach(teil => {
+      if (!teil) return;
+      if (regex.test(teil)) {
+        const mark = document.createElement("mark");
+        mark.className = "highlight";
+        mark.textContent = teil;
+        parent.appendChild(mark);
+      } else {
+        parent.append(teil);
+      }
+      regex.lastIndex = 0;
+    });
   }
 
   function filterTouren() {
@@ -330,14 +355,27 @@
       ? fBegleiterRaw.split(",").map(b => b.trim()).filter(b => b !== "")
       : [];
 
-    // Prüfen, ob Freitext in Anführungszeichen steht (z. B. "Linde")
-    const istExakterFreitext = fTextRaw.startsWith('"') && fTextRaw.endsWith('"') && fTextRaw.length > 2;
+    const istExakterFreitext =
+      ((fTextRaw.startsWith('"') && fTextRaw.endsWith('"')) ||
+       (fTextRaw.startsWith('„') && fTextRaw.endsWith('“'))) &&
+      fTextRaw.length > 2;
+
     const freitextSuchbegriff = istExakterFreitext
       ? fTextRaw.slice(1, -1).trim()
-      : fTextRaw.toLowerCase();
+      : fTextRaw;
+
     const freitextRegex = istExakterFreitext
       ? new RegExp("\\b" + escapeRegex(freitextSuchbegriff) + "\\b", "i")
       : null;
+
+    if (freitextSuchbegriff) {
+      const pattern = istExakterFreitext
+        ? "\\b(" + escapeRegex(freitextSuchbegriff) + ")\\b"
+        : "(" + escapeRegex(freitextSuchbegriff) + ")";
+      aktuellesHighlightRegex = new RegExp(pattern, "gi");
+    } else {
+      aktuellesHighlightRegex = null;
+    }
 
     const gefiltert = alleTouren.filter(t => {
       if (fJahr && String(t.jahr) !== String(fJahr)) return false;
@@ -347,7 +385,6 @@
       if (fFlug && !t.flug) return false;
       if (fZiel && !t.ziel.toLowerCase().includes(fZiel)) return false;
 
-      // Exakter Abgleich pro Begleiter (verhindert "Linde" -> "Dietlinde")
       if (begleiterListe.length > 0) {
         const tourBegleiter = (t.begleiter || "")
           .split(",")
@@ -361,7 +398,6 @@
         if (!alleGefunden) return false;
       }
 
-      // Freier Text: Teilwort-Suche oder exakte Wortsuche bei "..."
       if (freitextSuchbegriff) {
         const suchText = [
           t.datum, t.datumKurz, t.monatName, t.wochentag,
@@ -371,7 +407,7 @@
         if (istExakterFreitext) {
           if (!freitextRegex.test(suchText)) return false;
         } else {
-          if (!suchText.toLowerCase().includes(freitextSuchbegriff)) return false;
+          if (!suchText.toLowerCase().includes(freitextSuchbegriff.toLowerCase())) return false;
         }
       }
 
@@ -434,11 +470,16 @@
 
       const leftSpan = document.createElement("span");
       const strongDay = document.createElement("strong");
-      strongDay.textContent = t.wochentag;
-      leftSpan.append(strongDay, " " + t.datum + (t.anlass ? "  •  🏷️ " + t.anlass : ""));
+      appendHighlightedText(strongDay, t.wochentag, aktuellesHighlightRegex);
+      leftSpan.append(strongDay, " ");
+      appendHighlightedText(leftSpan, t.datum, aktuellesHighlightRegex);
+      if (t.anlass) {
+        leftSpan.append("  •  🏷️ ");
+        appendHighlightedText(leftSpan, t.anlass, aktuellesHighlightRegex);
+      }
       top.appendChild(leftSpan);
 
-           if (t.sheetUrl) {
+      if (t.sheetUrl) {
         const linkBtn = document.createElement("a");
         linkBtn.href = "#";
         linkBtn.textContent = "📄 Tabelle";
@@ -460,7 +501,7 @@
 
       const title = document.createElement("h3");
       title.className = "tour-title";
-      title.textContent = t.ziel;
+      appendHighlightedText(title, t.ziel, aktuellesHighlightRegex);
       card.appendChild(title);
 
       if (t.route) {
@@ -474,10 +515,12 @@
           rLink.style.color = "#1b6535";
           rLink.style.fontWeight = "600";
           rLink.style.textDecoration = "underline";
-          rLink.textContent = t.route + " 🔗";
+          appendHighlightedText(rLink, t.route, aktuellesHighlightRegex);
+          rLink.append(" 🔗");
           route.append("🥾 ", rLink);
         } else {
-          route.textContent = "🥾 " + t.route;
+          route.append("🥾 ");
+          appendHighlightedText(route, t.route, aktuellesHighlightRegex);
         }
         card.appendChild(route);
       }
@@ -497,20 +540,22 @@
         people.className = "tour-people";
         const bLabel = document.createElement("strong");
         bLabel.textContent = "Begleiter: ";
-        people.append("👥 ", bLabel, t.begleiter);
+        people.append("👥 ", bLabel);
+        appendHighlightedText(people, t.begleiter, aktuellesHighlightRegex);
         card.appendChild(people);
       }
 
       if (t.anmerkungen) {
         const notes = document.createElement("div");
         notes.className = "tour-notes";
-        notes.textContent = t.anmerkungen;
+        appendHighlightedText(notes, t.anmerkungen, aktuellesHighlightRegex);
         card.appendChild(notes);
       }
 
       resultsDiv.appendChild(card);
     });
   }
+
 
   document.querySelectorAll("input").forEach(inp => inp.addEventListener("keypress", e => { if (e.key === "Enter") filterTouren(); }));
   window.addEventListener("scroll", () => {
